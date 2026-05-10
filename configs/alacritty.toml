@@ -1,0 +1,49 @@
+[terminal.shell]
+program = "wsl.exe"
+args = ["~"]
+
+[keyboard]
+bindings = [
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+  # Force Ctrl+Space to send the Null byte (\u0000) to Tmux
+  { key = "Space", mods = "Control", chars = "\u0000" }
+]
+
+[font]
+# The exact name might vary slightly based on the Nerd Font release (e.g., "SpaceMono Nerd Font")
+normal = { family = "CodeNewRoman Nerd Font Propo", style = "Regular" }
+size = 12.0 # You might want to bump this to 11.5 or 12.0, as Space Mono can run slightly small
+
+[colors.primary]
+background = "#282a36"
+foreground = "#f8f8f2"
+bright_foreground = "#ffffff"
+
+[colors.cursor]
+text = "#282a36"
+cursor = "#f8f8f2"
+
+[colors.selection]
+text = "CellForeground"
+background = "#44475a"
+
+[colors.normal]
+black = "#21222c"
+red = "#ff5555"
+green = "#50fa7b"
+yellow = "#f1fa8c"
+blue = "#bd93f9"
+magenta = "#ff79c6"
+cyan = "#8be9fd"
+white = "#f8f8f2"
+
+[colors.bright]
+black = "#6272a4"
+red = "#ff6e6e"
+green = "#69ff94"
+yellow = "#ffffa5"
+blue = "#d6acff"
+magenta = "#ff92df"
+cyan = "#a4ffff"
+white = "#ffffff"

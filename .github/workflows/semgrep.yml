@@ -1,0 +1,37 @@
+name: Semgrep CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request: {}
+  schedule:
+    # Weekly full scan — Monday 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch: {}
+
+jobs:
+  semgrep:
+    name: Semgrep Scan
+    runs-on: ubuntu-latest
+
+    # Skip Dependabot PRs — it doesn't have access to secrets
+    if: github.actor != 'dependabot[bot]'
+
+    env:
+      SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        uses: semgrep/semgrep-action@v1
+        with:
+          # publishToken links results to your semgrep.dev dashboard.
+          # Add SEMGREP_APP_TOKEN under Repo → Settings → Secrets → Actions.
+          # Get your token at: https://semgrep.dev/orgs/-/settings/tokens
+          publishToken: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+          # Audit mode: report findings without failing the build.
+          # Remove this line (or set to false) to enforce blocking on findings.
+          auditOn: push
